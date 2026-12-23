@@ -37,7 +37,18 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macOS-${{ matrix.label }}
-          path: dist/*.zip
+          path: dist/Roscherk-macOS-${{ matrix.label }}.zip
+          if-no-files-found: error
+          retention-days: 14
+      # Ensure both installers are available even during a backlog on arm64 runners.
+      - name: Cross-compile ARM64 with the Intel Mac SDK
+        if: matrix.arch == 'x86_64'
+        run: bash macos/build.sh arm64
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.arch == 'x86_64'
+        with:
+          name: macOS-Apple-Silicon-cross
+          path: dist/Roscherk-macOS-Apple-Silicon.zip
           if-no-files-found: error
           retention-days: 14
   windows:
