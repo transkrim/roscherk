@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; worker-src blob:; connect-src blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Росчерк — Подпись PDF</title>
+<link rel="icon" href="data:image/svg+xml;base64,%%favicon%%">
+<style>%%styles%%</style>
+</head>
+<body>
+<input type="file" id="pdfFile" accept="application/pdf,.pdf" hidden>
+<input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp,image/bmp,.jpeg,.jpg,.png,.webp,.bmp" hidden>
+<header>
+ <div class="brand">%%logo%%<span>Росчерк</span></div>
+ <div class="editor topDoc">
+  <button class="icon" data-open title="Открыть другой PDF (Ctrl+O)">@FolderOpen</button>
+  <span id="filename"></span>
+  <button class="icon" id="closeDoc" title="Закрыть документ">@X</button>
+ </div>
+ <div class="welcome offline">@ShieldCheck Локальный режим</div>
+ <div class="editor actions">
+  <button id="undo" class="icon" title="Отменить (Ctrl+Z)">@Undo2</button>
+  <button id="redo" class="icon" title="Повторить (Ctrl+Y)">@Redo2</button>
+ </div>
+ <button class="help" id="help">@CircleHelp<span class="welcome">Как пользоваться</span></button>
+ <button class="editor primary" id="save" disabled title="Сохранить копию (Ctrl+S)">@Download Сохранить PDF</button>
+</header>
+<main class="welcome">
+ <div class="start">
+  <div class="art">%%illustration%%</div>
+  <div class="intro">
+   <h1>Подписать PDF</h1>
+   <p>Добавьте на документ свою подпись или печать и сохраните копию.</p>
+   <div id="dropbox">
+    <button class="primary" data-open>@FolderOpen Выбрать PDF</button>
+    <div>или перетащите файл сюда</div>
+   </div>
+   <button id="demo" class="link">@FileText Попробовать на примере @ArrowRight</button>
+  </div>
+ </div>
+ <div class="privacy">@LockKeyhole Файлы остаются на вашем компьютере</div>
+</main>
+<main class="editor workspace">
+ <aside id="rail"><div class="railTitle">Страницы</div><div id="thumbs"></div></aside>
+ <section class="middle">
+  <div class="toolbar">
+   <button id="pagesToggle" class="icon" title="Миниатюры страниц">@PanelLeft</button>
+   <button id="prev" class="icon" title="Предыдущая страница">@ChevronLeft</button>
+   <input type="number" min="1" id="pageNum" aria-label="Номер страницы">
+   <span id="ofPages"></span>
+   <button id="next" class="icon" title="Следующая страница">@ChevronRight</button>
+   <i></i>
+   <button class="icon" id="zoomOut" title="Уменьшить">@Minus</button>
+   <button id="zoom" title="Масштаб 100%">100%</button>
+   <button class="icon" id="zoomIn" title="Увеличить">@Plus</button>
+   <i></i>
+   <button class="icon" id="fitWidth" title="По ширине">@MoveHorizontal</button>
+   <button class="icon" id="fit" title="Страница целиком">@Maximize</button>
+  </div>
+  <div id="desk" tabindex="0">
+   <div id="paper"><canvas id="pageCanvas"></canvas><div id="layer"></div></div>
+  </div>
+ </section>
+ <aside class="right">
+  <h2>Подписи и печати</h2>
+  <div class="row new">
+   <button id="photo" class="soft">@ImagePlus Из файла</button>
+   <button id="draw" class="soft">@PenLine Нарисовать</button>
+  </div>
+  <div id="assets"></div>
+  <div id="hint">
+   <div class="hintIcon">@ScanLine</div>
+   <h3>Добавьте подпись</h3>
+   <p>Выберите фото подписи на светлой бумаге. Программа уберёт фон и обрежет пустые края.</p>
+   <div class="small">JPG, PNG, WebP, BMP или Ctrl+V</div>
+  </div>
+  <div id="controls" hidden>
+   <div class="row"><h3>На странице</h3>
+    <button class="icon" id="copy" title="Дублировать (Ctrl+D)">@Copy</button>
+    <button class="icon danger" id="remove" title="Удалить со страницы (Delete)">@Trash2</button>
+   </div>
+   <label for="width" class="row">Ширина <span class="numeric"><input type="number" id="widthNum" min="1" aria-label="Ширина в миллиметрах"> мм</span></label>
+   <input type="range" min="1" id="width" aria-label="Ширина">
+   <label for="angle" class="row">Поворот <button id="zero" class="icon" title="Сбросить поворот">@RotateCcw</button><span class="numeric"><input type="number" id="angleNum" min="-180" max="180" aria-label="Угол в градусах"> °</span></label>
+   <input type="range" min="-180" max="180" id="angle" aria-label="Поворот">
+   <button class="outline" id="repeat">@CopyPlus На другие страницы</button>
+   <p class="small">Перемещайте мышью или стрелками. Потяните за угол, чтобы изменить размер.</p>
+  </div>
+  <p id="placeHint" class="small" hidden>Нажмите на образец, чтобы добавить его на текущую страницу. Для настройки выберите подпись на листе.</p>
+  <div class="footnote">@ShieldCheck Файлы остаются на компьютере</div>
+ </aside>
+</main>
+<dialog id="importer">
+ <div class="dialogHead"><h2>Подготовка подписи</h2><button class="icon" data-close title="Закрыть">@X</button></div>
+ <div class="row cropbar"><span id="cropHint">Выделите нужную часть фото мышью</span>
+ <button class="icon" id="uncrop" title="Вернуть всё фото">@Scan</button><button class="icon" id="turn" title="Повернуть на 90°">@RotateCw</button></div>
+ <div class="preview checker"><div id="cropBox"><canvas id="preview"></canvas><div id="selection" hidden></div></div></div>
+ <div class="row line"><label class="check"><input type="checkbox" id="clean" checked>Убрать фон</label>
+ <div class="colors" id="tints" aria-label="Цвет подписи">
+  <button data-ink="" class="original" title="Исходный цвет"></button>
+  <button data-ink="#2347a5" title="Синий"></button><button data-ink="#161b29" title="Чёрный"></button>
+ </div></div>
+ <div id="cleanPanel"><div class="row"><label for="threshold">Очистка бумаги</label><output id="percent"></output></div><input id="threshold" type="range" min="0" max="100" value="35"></div>
+ <p class="small" id="photoHint">Клетки показывают прозрачность. Пустые края обрежутся автоматически.</p>
+ <div class="row dialogFoot"><button class="plain" data-close>Отмена</button><button class="primary" id="importOk">Добавить на страницу @ArrowRight</button></div>
+</dialog>
+<dialog id="drawing">
+ <div class="dialogHead"><h2>Нарисуйте подпись</h2><button class="icon" data-close title="Закрыть">@X</button></div>
+ <div class="row cropbar">
+  <div class="colors" id="pens"><button data-ink="#2347a5" title="Синий"></button><button data-ink="#161b29" title="Чёрный"></button></div>
+  <label for="penWidth">Толщина</label><input id="penWidth" type="range" min="1" max="7" step=".5" value="2.5">
+  <button class="icon" id="undraw" title="Отменить штрих">@Undo2</button>
+  <button id="erase" class="icon danger" title="Очистить">@Trash2</button>
+ </div>
+ <div class="drawArea"><canvas id="pad" width="1600" height="700"></canvas></div>
+ <p class="small">Распишитесь мышью, пальцем или пером. Линия в PDF не попадёт.</p>
+ <div class="row dialogFoot"><button class="plain" data-close>Отмена</button><button class="primary" id="drawOk">Добавить на страницу @ArrowRight</button></div>
+</dialog>
+<dialog id="copies" class="narrow">
+ <div class="dialogHead"><h2>Копирование подписи</h2><button class="icon" data-close title="Закрыть">@X</button></div>
+ <p>Подпись сохранит размер и положение относительно краёв страницы, если поместится.</p>
+ <label class="check"><input type="radio" name="where" value="all" checked>На все остальные страницы</label>
+ <label class="check"><input type="radio" name="where" value="some">На выбранные страницы</label>
+ <input id="ranges" placeholder="Например, 2, 4–6, 9" type="text" aria-label="Номера страниц">
+ <p class="small" id="rangeHelp"></p>
+ <div class="row dialogFoot"><button class="plain" data-close>Отмена</button><button class="primary" id="copiesOk">Скопировать</button></div>
+</dialog>
+<dialog id="guide" class="narrow">
+ <div class="dialogHead"><h2>Как подписать PDF</h2><button class="icon" data-close title="Закрыть">@X</button></div>
+ <ol>
+  <li><b>Откройте PDF</b> кнопкой или перетащите файл в окно. Выберите страницу слева.</li>
+  <li><b>Добавьте фото</b> подписи или печати. Выделите нужный фрагмент и настройте удаление фона. Ещё можно нарисовать подпись мышью.</li>
+  <li><b>Перетащите подпись</b> на нужное место. Потяните за угол для изменения размера. Точное положение меняется стрелками.</li>
+  <li><b>Сохраните PDF.</b> Программа предложит отдельную копию. Чтобы использовать подпись в следующий раз, сохраните её как PNG значком рядом с образцом.</li>
+ </ol>
+ <p class="small">Ctrl+Z отменяет изменение, Ctrl+Y повторяет, Delete удаляет подпись со страницы. Ctrl+V вставляет фото из буфера обмена.</p>
+ <p class="notice">Росчерк добавляет изображение. Электронная цифровая подпись при этом не создаётся.</p>
+ <div class="row dialogFoot"><button data-close class="primary">Понятно</button></div>
+</dialog>
+<dialog id="message" class="narrow"><h2></h2><p></p><div class="row dialogFoot"><button class="plain" data-close>Отмена</button><button class="primary" id="accept">Понятно</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="overlay" hidden><div class="spinner"></div><span></span></div>
+<div id="drag" hidden>@FileUp<span></span></div>
+<script>%%app%%</script>
+</body></html>

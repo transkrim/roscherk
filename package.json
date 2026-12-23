@@ -1,0 +1,17 @@
+{
+  "name": "local-sign-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/editor.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "esbuild": "0.28.2",
+    "lucide": "1.95.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "5.7.284",
+    "playwright-core": "1.66.1"
+  }
+}
