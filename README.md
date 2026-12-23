@@ -1,54 +1,62 @@
-# Росчерк · Подпись PDF
+**English** · [Русский](./README.ru.md)
 
-[![Сборка и тесты](https://github.com/transkrim/roscherk/actions/workflows/build.yml/badge.svg)](https://github.com/transkrim/roscherk/actions/workflows/build.yml)
-[![Версия](https://img.shields.io/github/v/release/transkrim/roscherk)](https://github.com/transkrim/roscherk/releases/latest)
+# Roscherk · Sign PDFs offline
 
-Сфотографируйте свою подпись, уберите фон и поставьте её на нужные страницы PDF. Можно также нарисовать подпись мышью или добавить печать. Редактор работает без интернета и регистрации. Документы и фотографии обрабатываются на вашем компьютере.
+[![Build and tests](https://github.com/transkrim/roscherk/actions/workflows/build.yml/badge.svg)](https://github.com/transkrim/roscherk/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/transkrim/roscherk)](https://github.com/transkrim/roscherk/releases/latest)
 
-## Скачать
+Add a handwritten signature or stamp to a PDF. Start with a photo, remove the paper background, and place the signature on one or more pages. You can also draw a signature with your mouse. Roscherk processes your documents and photos on your computer. No account or internet connection is required.
 
-| Система | Архив | Как запустить |
+## Download
+
+| Platform | Download | Getting started |
 | --- | --- | --- |
-| Windows 10 и 11, x64 | [Windows x64](https://github.com/transkrim/roscherk/releases/latest/download/Roscherk-Windows-x64.zip) | Распакуйте всю папку и откройте **Росчерк.exe**. Оставьте три DLL рядом с программой. |
-| macOS 14+, чипы Apple M | [Mac · Apple Silicon](https://github.com/transkrim/roscherk/releases/latest/download/Roscherk-macOS-Apple-Silicon.zip) | Распакуйте архив и перенесите **Росчерк.app** в «Программы». |
-| macOS 14+, процессор Intel | [Mac · Intel](https://github.com/transkrim/roscherk/releases/latest/download/Roscherk-macOS-Intel.zip) | Распакуйте архив и перенесите **Росчерк.app** в «Программы». |
-| Браузер | [Автономный HTML](https://github.com/transkrim/roscherk/releases/latest/download/Roscherk-Offline-HTML.zip) | Откройте **Росчерк.html** в актуальном Chrome или Edge. Результат попадёт в загрузки браузера. |
+| Windows 10 or 11, x64 | [Windows x64](https://github.com/transkrim/roscherk/releases/latest/download/Roscherk-Windows-x64.zip) | Extract the entire archive and open **Росчерк.exe**. Keep the three DLL files in the same folder. |
+| macOS 14 or later, Apple M-series chip | [Mac · Apple Silicon](https://github.com/transkrim/roscherk/releases/latest/download/Roscherk-macOS-Apple-Silicon.zip) | Unzip the archive and drag **Росчерк.app** to Applications. |
+| macOS 14 or later, Intel processor | [Mac · Intel](https://github.com/transkrim/roscherk/releases/latest/download/Roscherk-macOS-Intel.zip) | Unzip the archive and drag **Росчерк.app** to Applications. |
+| Web browser | [Offline HTML](https://github.com/transkrim/roscherk/releases/latest/download/Roscherk-Offline-HTML.zip) | Unzip the archive and open **Росчерк.html** in a current version of Chrome or Edge. Your browser saves the finished PDF as a download. |
 
-Чтобы выбрать версию для Mac, откройте меню  → «Об этом Mac». Для чипа M1, M2, M3 и более новых моделей серии M выбирайте Apple Silicon. Для процессора Intel выбирайте Intel.
+**Which Mac version should I choose?** Open the Apple menu → **About This Mac**. If the chip is an Apple M1 or a later M-series model, choose Apple Silicon. If the processor is Intel, choose Intel.
 
-**Первый запуск.** Бинарные файлы выпускаются без коммерческих сертификатов разработчика. Сборки macOS подписаны локально (ad hoc) и не проходили нотариальное заверение Apple. Если система блокирует запуск, воспользуйтесь автономным HTML. Для версии Windows требуются Microsoft Edge WebView2 и .NET Framework 4.8.
+**First launch.** The Windows build requires Microsoft Edge WebView2 and .NET Framework 4.8. The desktop builds ship without commercial code-signing certificates. The macOS apps use ad hoc signatures and have not been notarized by Apple. If your system blocks the app, you can use the offline HTML version.
 
-![Редактор с образцом заявления и демонстрационной подписью](docs/editor.png)
+![Roscherk editor showing a sample signature positioned on a PDF form](docs/editor.png)
 
-## Как подписать
+## How to sign a PDF
 
-1. Нажмите **Выбрать PDF** или перетащите документ в окно. Для тренировки есть кнопка **Попробовать на примере**.
-2. Выберите страницу. Справа нажмите **Из файла**, перетащите фотографию в редактор или вставьте её из буфера обмена с помощью Ctrl+V. Поддерживаются JPG, PNG, BMP и WebP. Кнопка **Нарисовать** открывает поле для рисования.
-3. На фотографии обведите нужный фрагмент прямоугольником. Если остались тени, увеличьте очистку бумаги. Если пропадают тонкие штрихи, уменьшите очистку. Клетки показывают прозрачную область. Для готового прозрачного PNG оставьте удаление фона выключенным.
-4. Нажмите **Добавить на страницу**. Перетащите изображение мышью. Угловые точки меняют размер с сохранением пропорций, верхняя поворачивает изображение. Справа можно указать ширину в миллиметрах и угол.
-5. Чтобы ещё раз использовать тот же образец, нажмите на него справа. Кнопка **На другие страницы** переносит копии в то же относительное место. Допускаются диапазоны вида `2, 4–6, 9`. При разных размерах страниц проверьте положение каждой копии.
-6. Нажмите **Сохранить PDF**. В Windows и macOS выберите новое имя. Приложение сохранит отдельный файл. В версии для браузера сохраните загрузку отдельно от оригинала.
+The app interface is in Russian. The steps below include the button labels you’ll see on screen.
 
-## Конфиденциальность и ограничения
+1. **Open a PDF.** Click **Выбрать PDF** (Choose PDF) or drag a document into the window. To try the editor with a sample document, click **Попробовать на примере** (Try an example).
+2. **Add a signature or stamp.** Select a page, then click **Из файла** (From file) in the right panel. You can also drop an image into the editor or paste it with Ctrl+V or ⌘V. Supported formats include JPG, PNG, BMP, and WebP. To draw a signature, click **Нарисовать** (Draw).
+3. **Clean up the photo.** Drag a rectangle around the part you want to keep. Increase **Очистка бумаги** (Background cleanup) to remove shadows, or lower it if thin strokes disappear. The checkerboard shows transparent areas. For a PNG that already has a transparent background, leave **Убрать фон** (Remove background) off.
+4. **Position the signature.** Click **Добавить на страницу** (Add to page) and drag the signature into place. Drag a corner to resize it proportionally or the top handle to rotate it. The right panel lets you set the width in millimeters and the angle in degrees.
+5. **Reuse the signature.** Click its thumbnail in the right panel to add another copy. Choose **На другие страницы** (Copy to other pages) to place it at the same relative position on selected pages. You can enter ranges such as `2, 4–6, 9`. Check the placement on pages of different sizes.
+6. **Save a copy.** Click **Сохранить PDF** (Save PDF). On Windows and macOS, choose a new filename. In the browser, keep the downloaded copy separate from the original.
 
-Пока окно открыто, образцы доступны и для других документов. Стрелка загрузки рядом с образцом сохраняет его как PNG. Храните такой файл в защищённом месте. Изображение подписи можно извлечь из готового PDF. Программа не создаёт электронную цифровую подпись.
+## Privacy and limitations
 
-PDF с паролем или шифрованием открыть для редактирования нельзя. Изменение PDF с действующей электронной подписью может нарушить её проверку в сохранённой копии. Оригинал следует хранить отдельно. При вставке поверх интерактивного поля PDF проверьте результат в просмотрщике, поскольку поле может перекрывать содержимое страницы.
+Signatures and stamps remain available for other documents while the window is open. To reuse one later, click the download arrow beside its thumbnail to save it as a PNG. Store that file securely. Anyone with the finished PDF may be able to extract the signature image.
 
-## Горячие клавиши
+Roscherk adds a visible image. It does not create a cryptographic digital signature. Editing a digitally signed PDF may invalidate the existing signature in the saved copy. Keep the original file.
 
-| Windows | macOS | Действие |
+The editor cannot open encrypted or password-protected PDFs for editing. If you place an image over an interactive form field, check the result in a PDF viewer. The field may cover the image.
+
+## Keyboard shortcuts
+
+| Windows | macOS | Action |
 | --- | --- | --- |
-| Ctrl+O / Ctrl+S | ⌘O / ⌘S | Открыть PDF / сохранить копию |
-| Ctrl+V | ⌘V | Вставить фото |
-| Ctrl+Z / Ctrl+Y | ⌘Z / ⇧⌘Z | Отменить / повторить |
-| Ctrl+D / Delete | ⌘D / ⌫ | Дублировать / удалить выбранную подпись |
-| Стрелки / Shift со стрелками | Стрелки / ⇧ со стрелками | Сдвиг / увеличенный шаг |
-| Page Up / Page Down | Page Up / Page Down | Предыдущая / следующая страница |
+| Ctrl+O / Ctrl+S | ⌘O / ⌘S | Open a PDF / save a copy |
+| Ctrl+V | ⌘V | Paste an image |
+| Ctrl+Z / Ctrl+Y | ⌘Z / ⇧⌘Z | Undo / redo |
+| Ctrl+D / Delete | ⌘D / ⌫ | Duplicate / delete the selected signature |
+| Arrow keys / Shift + arrow keys | Arrow keys / ⇧ + arrow keys | Move the signature / move in larger steps |
+| Page Up / Page Down | Page Up / Page Down | Previous / next page |
 
-## Сборка и тестирование
+## Build and test
 
-Код редактора находится в `src`. PDF.js отображает страницы, pdf-lib встраивает изображения в копию документа. Готовый HTML включает библиотеки, шрифты и двухстраничный пример. Для сборки нужны Node.js 24 и npm. Для получения зависимостей понадобится подключение к интернету.
+The editor source is in `src`. PDF.js renders the pages, and pdf-lib embeds images in a copy of the document. The standalone HTML file bundles the libraries, fonts, and a two-page sample PDF.
+
+Install Node.js 24 and npm. You’ll need an internet connection to download dependencies. Run these commands from the repository root.
 
 ```sh
 npm ci
@@ -57,9 +65,9 @@ npm run build
 
 ### Windows
 
-В PowerShell 7 запустите `.\build.ps1 -Package`. Скрипт использует компилятор .NET Framework и проверяет контрольную сумму дистрибутива WebView2 при загрузке. Приложение появится в `app`, архивы Windows и HTML в `dist`.
+Run `.\build.ps1 -Package` in PowerShell 7. The script uses the .NET Framework compiler and verifies the checksum of the WebView2 package when it downloads it. The application appears in `app` and the Windows and HTML archives in `dist`.
 
-Для проверки установите Python 3.13 и Chrome, затем выполните команды из корня проекта.
+To run the tests, install Python 3.13 and Chrome, then run the following commands from the repository root.
 
 ```powershell
 python -m pip install -r tests/requirements.txt
@@ -69,15 +77,15 @@ npm test
 python tests/verify.py
 ```
 
-Тесты работают на синтетических данных. Они проверяют удаление фона, повторное сохранение, сохранность текста и сканов, размещение подписи на обрезанных страницах с поворотами 0°, 90°, 180° и 270°.
+The tests use synthetic data to check background removal, repeated exports, preservation of text and scans, and signature placement on cropped pages rotated by 0°, 90°, 180°, and 270°.
 
 ### macOS
 
-Установите инструменты разработчика Xcode с компилятором Swift и SDK macOS. После `npm ci` запустите одну из команд.
+Install the Xcode developer tools, including the Swift compiler and macOS SDK. After `npm ci`, run the command for your target architecture.
 
 ```sh
 bash macos/build.sh arm64     # Apple Silicon
 bash macos/build.sh x86_64    # Intel
 ```
 
-Архивы попадут в `dist`. При совпадении архитектуры компьютера и приложения сборка запускает встроенный тест WebKit. Он создаёт копию учебного PDF с подписью и проверяет её через PDFKit. [GitHub Actions](https://github.com/transkrim/roscherk/actions) собирает версии на отдельных машинах.
+The archives appear in `dist`. When the target architecture matches the build machine, the script runs a WebKit self-test. It adds a signature to the sample PDF, saves a copy, and verifies it with PDFKit. [GitHub Actions](https://github.com/transkrim/roscherk/actions) builds and tests the Mac versions on separate machines.
