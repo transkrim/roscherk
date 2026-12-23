@@ -12,7 +12,7 @@ const pdf='node_modules/pdfjs-dist/';
 const resources={};
 const licenses=[];
 for(const dir of ['cmaps','standard_fonts','wasm']){
-  for(const file of readdirSync(pdf+dir)){
+  for(const file of readdirSync(pdf+dir).sort()){
     const path=pdf+dir+'/'+file;
     if(file.startsWith('LICENSE'))licenses.push(path);
     else if(!file.startsWith('quickjs')&&!file.endsWith('.js'))resources[file]=b64(path);
@@ -20,7 +20,7 @@ for(const dir of ['cmaps','standard_fonts','wasm']){
 }
 for(const dir of ['pdfjs-dist','pdf-lib','@pdf-lib/standard-fonts','@pdf-lib/upng','pako','tslib','@fontsource-variable/manrope','lucide']){
   const folder='node_modules/'+dir+'/';
-  for(const name of readdirSync(folder))if(name.startsWith('LICENSE'))licenses.push(folder+name);
+  for(const name of readdirSync(folder).sort())if(name.startsWith('LICENSE'))licenses.push(folder+name);
 }
 const notices=licenses.map(path=>path+'\n\n'+text(path)).join('\n\n');
 const target=['chrome130','safari17'];
