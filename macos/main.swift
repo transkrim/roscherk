@@ -192,8 +192,13 @@ final class Roscherk: NSObject, NSApplicationDelegate, NSWindowDelegate,
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 }
 
-let app = NSApplication.shared
-let delegate = Roscherk()
-app.delegate = delegate
-app.setActivationPolicy(.regular)
-app.run()
+@main
+struct Launcher {
+    @MainActor static func main() {
+        let app = NSApplication.shared
+        let delegate = Roscherk()
+        app.delegate = delegate
+        app.setActivationPolicy(.regular)
+        withExtendedLifetime(delegate) { app.run() }
+    }
+}

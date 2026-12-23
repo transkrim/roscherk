@@ -20,7 +20,7 @@ cp "Росчерк.html" "$res/editor.html"
 cp "app/Лицензии.txt" "$res/NOTICE.txt"
 cp tests/native.js "$res/self-test.js"
 cp macos/AppIcon.icns "$res/"
-xcrun swiftc -swift-version 5 -O -target "$arch-apple-macosx14.0" \
+xcrun swiftc -parse-as-library -swift-version 5 -O -target "$arch-apple-macosx14.0" \
   -sdk "$(xcrun --sdk macosx --show-sdk-path)" macos/main.swift -o "$bin"
 test "$(lipo -archs "$bin")" = "$arch"
 codesign --force --sign - --timestamp=none "$app"
